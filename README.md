@@ -9,7 +9,9 @@
 
 [查看 v3 发行页](https://github.com/mmXIO/yier-desktop-pet/releases/tag/v3) · [v2 单宠切换版](https://github.com/mmXIO/yier-desktop-pet/releases/tag/v2) · [v1 一二版](https://github.com/mmXIO/yier-desktop-pet/releases/tag/v1)
 
-**Mac 版说明**　一个应用包含 Apple 芯片和 Intel 两种架构。应用带临时签名，未经 Apple Developer ID 签名和公证。首次打开时 macOS 可能会阻止运行。请先核对下载来源，参考 [Apple 关于安全打开 App 的说明](https://support.apple.com/zh-cn/102445)。Mac 版使用原生菜单和设置窗口，尚未完成真机交互验收。下面的界面来自 Windows 版。
+**Mac 版说明**　一个应用包含 Apple 芯片和 Intel 两种架构。应用带临时签名，未经 Apple Developer ID 签名和公证。首次打开时 macOS 可能会阻止运行。请先核对下载来源，参考 [Apple 关于安全打开 App 的说明](https://support.apple.com/zh-cn/102445)。Mac 版使用原生菜单和设置窗口。下方截图来自 Windows 版。
+
+**发布验证**　[查看自动测试记录](https://github.com/mmXIO/yier-desktop-pet/actions/runs/50760553587)。在 macOS 15 的 Apple 芯片和 Intel 两种环境中，应用均通过签名完整性检查，成功启动并打开六个设置页，完成角色切换、散步和五组互动的基本测试。首次打开、键鼠操作和多屏拖动仍待人工实测。两个下载链接均已在未登录状态下下载并校验。
 
 ## 两只一起，或只留一只
 
@@ -58,3 +60,5 @@
 - Windows 使用 EXE 旁的同名 INI 保存设置。升级时先退出旧程序，把新 EXE 换成旧文件名并保留 INI。Mac 会把偏好保存在本机用户配置中。避免同时启动多个版本。
 
 仓库提供下载和图文使用说明。桌宠程序已内置运行所需的动画，无需另外下载原始 GIF。
+
+角色原作者为黄小B。本作是个人二创，非官方作品。
