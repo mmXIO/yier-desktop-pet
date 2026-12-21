@@ -1,0 +1,23 @@
+name: Prepare v3 downloads
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/stage-v3.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'mmXIO/yier-desktop-pet'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check draft and access to Windows and Mac package data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft and .tag_name == "v3") | {id,tag_name,draft,name,assets:[.assets[].name]}'
+          for sha in c62baeb89779e8527e69d775e825ef505e86b7cb af582ba16b1a7e6ec506017b9db9d02d6f0a29c0; do
+            gh api "repos/$GITHUB_REPOSITORY/git/blobs/$sha" --jq '.content' | base64 -d > part
+            test "$(git hash-object part)" = "$sha"
+          done
