@@ -1,4 +1,4 @@
-name: Prepare v3 downloads
+name: Prepare Windows v3
 on:
   push:
     branches: [main]
@@ -6,18 +6,61 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
-    if: github.repository == 'mmXIO/yier-desktop-pet'
+  windows:
+    if: github.repository == 'mmXIO/yier-desktop-pet' && github.event.before == '6683d70cf6a098a9f45daa82effbcc79e530ba98'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    permissions:
+      contents: write
+    timeout-minutes: 5
     steps:
-      - name: Check draft and access to Windows and Mac package data
+      - name: Check and attach Windows EXE to the private draft
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft and .tag_name == "v3") | {id,tag_name,draft,name,assets:[.assets[].name]}'
-          for sha in c62baeb89779e8527e69d775e825ef505e86b7cb af582ba16b1a7e6ec506017b9db9d02d6f0a29c0; do
-            gh api "repos/$GITHUB_REPOSITORY/git/blobs/$sha" --jq '.content' | base64 -d > part
-            test "$(git hash-object part)" = "$sha"
-          done
+          python3 - <<'PY'
+          import os,hashlib,json,base64,time,urllib.request,sys
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          repo=os.environ["GITHUB_REPOSITORY"]
+          assert repo=="mmXIO/yier-desktop-pet"
+          url="https://api.github.com/repos/"+repo
+          def request(endpoint,data=None,method="GET",content="application/json"):
+              target=endpoint if endpoint.startswith("https://uploads.github.com/repos/"+repo+"/") else url+endpoint
+              headers={"Authorization":"Bearer "+os.environ['GH_TOKEN'],"Content-Type":content}
+              req=urllib.request.Request(target,headers=headers,data=data,method=method)
+              with urllib.request.urlopen(req,timeout=90) as response:
+                  return json.load(response)
+          def read_block(sha):
+              for i in range(3):
+                  try:
+                      obj=request("/git/blobs/"+sha)
+                      b=base64.b64decode(obj["content"])
+                      assert obj["sha"]==sha and obj["size"]==len(b)
+                      return b
+                  except Exception:
+                      if i==2: print("Missing block",sha,flush=True);raise
+                      time.sleep(1+i)
+          packages=[{"name":"Yier-Bubu-Windows-v3.exe","len":5652480,"hash":"2390760d516f14e7e62e7239d86a54f5609e6cd8604eafe380cdbcd9de62c486","blocks":["c58073d13d6ed66bdb6bddb0057077d8533011e3","c62baeb89779e8527e69d775e825ef505e86b7cb","3113fcc8fb67c7221d0637249b38d5edb0f9e691","438c0f2a78147b6bfb353776662d153dfa75a02e","4bb7aba1556bf488b89505de3b5f3624c36d4e9a","e917ea66ed850e818b56b67764c8c4ec88390e30","d6c4a19992b7af08014738cd49616191fde1c66d","93a365cb4700307d7c982edd41b33d12140866bd"]}]
+          def rebuild(pkg):
+              with ThreadPoolExecutor(max_workers=3) as pool:
+                  body=b"".join(pool.map(read_block,pkg['blocks']))
+              assert len(body)==pkg['len'] and hashlib.sha256(body).hexdigest()==pkg['hash']
+              print("SHA-256 verified",pkg["name"],flush=True)
+              Path(pkg['name']).write_bytes(body)
+              return body
+          drafts=[r for r in request("/releases") if r["draft"] and r['tag_name']=='v3' and r["name"]=="一二和布布 v3 · 双宠同屏与情侣互动｜Windows + macOS 测试版"]
+          assert len(drafts)==1, "Expected just one matching v3 draft"
+          draft=drafts[0]
+          assert all(a["name"] in [p["name"] for p in packages] for a in draft["assets"])
+          endpoint="/releases/"+str(draft["id"])
+          def check_asset(a,p):
+              assert a["state"]=="uploaded" and a["size"]==p["len"] and a["digest"]=="sha256:"+p["hash"]
+          for p in packages:
+              match=[a for a in draft["assets"] if a["name"]==p["name"]]
+              if match: check_asset(match[0],p)
+              else:
+                  body=rebuild(p)
+                  asset=request("https://uploads.github.com/repos/"+repo+endpoint+"/assets?name="+p["name"],body,"POST","application/octet-stream")
+                  check_asset(asset,p)
+          print("Verified Windows EXE in draft")
+          PY
