@@ -1,17 +1,25 @@
-# 一二和布布 · 桌面宠物 v3
+# 一二和布布 · 桌面宠物
 
 让两只小熊在桌面上一起散步。想看它们抱抱、碰拳或互相捶背，点开「情侣互动」就能选。也可以只留一二或布布陪你。
 
 | 系统 | 下载 | 如何开始 |
 | --- | --- | --- |
-| Windows 10 / 11 | **[下载 Windows 版 · 5.4 MiB](https://github.com/mmXIO/yier-desktop-pet/releases/download/v3/Yier-Bubu-Windows-v3.exe)** | 保存到可写的文件夹，双击 EXE。右键桌宠或托盘图标打开设置。 |
-| macOS 11 及以上 · 测试版 | **[下载 Mac 通用版 · 40.9 MiB](https://github.com/mmXIO/yier-desktop-pet/releases/download/v3/Yier-Bubu-Mac-v3-universal.zip)** | 解压后将 YierBubu.app 拖入「应用程序」。从菜单栏的「一二♡布布」或桌宠右键打开设置。 |
+| Windows 10 / 11 | **[下载 Windows v4.6.7 · 5.51 MiB](https://github.com/mmXIO/yier-desktop-pet/releases/download/v4.6.7/Yier-Bubu-Windows-v4.6.7.exe)** | 保存到可写的文件夹，双击 EXE。右键桌宠或托盘图标打开设置。 |
+| macOS 11 及以上 · 测试版 | **[下载 Mac v3 通用版 · 40.9 MiB](https://github.com/mmXIO/yier-desktop-pet/releases/download/v3/Yier-Bubu-Mac-v3-universal.zip)** | 解压后将 YierBubu.app 拖入「应用程序」。从菜单栏的「一二♡布布」或桌宠右键打开设置。 |
 
-[查看 v3 发行页](https://github.com/mmXIO/yier-desktop-pet/releases/tag/v3) · [v2 单宠切换版](https://github.com/mmXIO/yier-desktop-pet/releases/tag/v2) · [v1 一二版](https://github.com/mmXIO/yier-desktop-pet/releases/tag/v1)
+[Windows v4.6.7 更新说明](https://github.com/mmXIO/yier-desktop-pet/releases/tag/v4.6.7) · [v3 双宠版](https://github.com/mmXIO/yier-desktop-pet/releases/tag/v3) · [v2 单宠切换版](https://github.com/mmXIO/yier-desktop-pet/releases/tag/v2) · [v1 一二版](https://github.com/mmXIO/yier-desktop-pet/releases/tag/v1)
 
 **Mac 版说明**　一个应用包含 Apple 芯片和 Intel 两种架构。应用带临时签名，未经 Apple Developer ID 签名和公证。首次打开时 macOS 可能会阻止运行。请先核对下载来源，参考 [Apple 关于安全打开 App 的说明](https://support.apple.com/zh-cn/102445)。Mac 版使用原生菜单和设置窗口。下方截图来自 Windows 版。
 
-**发布验证**　[查看自动测试记录](https://github.com/mmXIO/yier-desktop-pet/actions/runs/50760553587)。在 macOS 15 的 Apple 芯片和 Intel 两种环境中，应用均通过签名完整性检查，成功启动并打开六个设置页，完成角色切换、散步和五组互动的基本测试。首次打开、键鼠操作和多屏拖动仍待人工实测。两个下载链接均已在未登录状态下下载并校验。
+**v3 发布验证**　[查看自动测试记录](https://github.com/mmXIO/yier-desktop-pet/actions/runs/50760553587)。在 macOS 15 的 Apple 芯片和 Intel 两种环境中，应用均通过签名完整性检查，成功启动并打开六个设置页，完成角色切换、散步和五组互动的基本测试。首次打开、键鼠操作和多屏拖动仍待人工实测。
+
+## Windows v4 的新互动
+
+- **拖动窗口**，两只小熊会跟着移动。最小化时它们轻轻落地，也会从窗口后探头。
+- **打字或滚动页面**，看看谁在敲键盘、记笔记、翻书，谁又举起了放大镜。
+- **摸摸头或连点几下**，它们会眯眼、害羞或生气。还可以拖动小饼干投喂，或拎起一只看同伴的反应。
+
+v4.6.7 调整了坐姿的半圆小脚。更新前请先退出旧版。下方图文展示的是 v3 起提供的双宠功能。
 
 ## 两只一起，或只留一只
 
